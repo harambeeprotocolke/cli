@@ -1,0 +1,15 @@
+[package]
+name = "{{NAME}}"
+version = "0.1.0"
+edition = "2021"
+description = "Harambee process (Rust) — scaffolded by `hb init rust`"
+license = "MPL-2.0"
+
+# cdylib: the wasm artifact the host instantiates; rlib: native cargo test.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The shared ABI v1 plumbing (envelope, result buffer, host glue), vendored
+# into every scaffolded project — wasm/abi is its source of truth.
+harambee-abi = { path = "abi" }

@@ -1,0 +1,26 @@
+# Build output
+build/
+dist/
+hb-cli
+hb-cli.exe
+hb-cli-static
+*.exe
+*.test
+*.out
+*.prof
+
+# Secrets and local state
+.env
+deploy/.env
+deploy/keys/
+deploy/certs/
+deploy/soak/
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo

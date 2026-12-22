@@ -1,0 +1,36 @@
+# Single Harambee node.
+#
+#   docker compose up -d --build
+#
+# Defaults to a local node (HB_DEV=1, no public URL) on https://127.0.0.1:8080.
+# For a public node set HB_DOMAIN, HB_DUCKDNS_TOKEN and HB_PUBLIC_URL and
+# clear HB_DEV (see docs/run-a-node.md).
+services:
+  node:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: harambee-node:latest
+    container_name: harambee-node
+    environment:
+      - HB_NAME=${HB_NAME:-n1}
+      - HB_ADDR=0.0.0.0:8080
+      - HB_DEV=${HB_DEV:-1}
+      - HB_DOMAIN=${HB_DOMAIN:-}
+      - HB_DUCKDNS_TOKEN=${HB_DUCKDNS_TOKEN:-}
+      - HB_PUBLIC_URL=${HB_PUBLIC_URL:-}
+      - HB_API_TOKEN=${HB_API_TOKEN:-}
+    ports:
+      - "8080:8080"
+    volumes:
+      - node-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://localhost:8080/api/v1/status"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  node-data:

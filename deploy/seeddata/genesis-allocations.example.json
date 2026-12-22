@@ -1,0 +1,36 @@
+{
+  "_comment": "EXAMPLE ONLY \u2014 not loaded automatically. Copy this file outside the image, replace every address with an operator-held wallet, then set HB_GENESIS_ALLOCATIONS to its path on the founding node. Units: basis points (10000 = 100%). Special tokens: 'read_pool' and 'node' (the founding node's key at mint time). Exactly one entry sets \"treasury\": true and absorbs the integer remainder. Without HB_GENESIS_ALLOCATIONS the founding node receives the whole supply.",
+  "allocations": [
+    {
+      "name": "read_pool",
+      "address": "read_pool",
+      "bp": 1500
+    },
+    {
+      "name": "founder",
+      "address": "aa3a97a5c52b7641f09aa51271234f0aa96724c9e611c8b02aef0726f2936b27",
+      "bp": 3000
+    },
+    {
+      "name": "dex",
+      "address": "23e736f8079e3c367d01c0b3e7d2d892973ad160401eebc99db5d2edf6785b5a",
+      "bp": 1500
+    },
+    {
+      "name": "airdrop",
+      "address": "4e097e0b1ae26c5bb1302e996b20dc8dbfd403056149deff16e7adbab800b933",
+      "bp": 1000
+    },
+    {
+      "name": "node",
+      "address": "node",
+      "bp": 1
+    },
+    {
+      "name": "treasury",
+      "address": "832c0f8b8591eb5fd099db4a25305c6b36bf1ab81f346cb676e20cfe148e3fa2",
+      "bp": 2999,
+      "treasury": true
+    }
+  ]
+}

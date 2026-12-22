@@ -1,0 +1,9 @@
+[package]
+name = "harambee-abi"
+version = "0.1.0"
+edition = "2021"
+description = "Shared ABI v1 plumbing for Harambee process modules: input envelope, result buffer, wasm host glue"
+license = "MPL-2.0"
+
+[lib]
+crate-type = ["rlib"]
