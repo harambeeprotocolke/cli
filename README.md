@@ -76,6 +76,11 @@ and clear `HB_DEV`.
 
 ## Commands
 
+See [docs/cli-reference.md](docs/cli-reference.md) for every command, flag, and
+subcommand. The commands `testnet`, `fees`, `wallets`, `consensus`, `access`,
+`holders`, `heal`, `ussd`, `ring`, `lite`, `genesis`, `ipc`, `urls`, `deploy`,
+`app`, and `hns` are self-contained protocol demos; they do not need a node.
+
 | Command | Purpose |
 |---------|---------|
 | `node` | Run a full mesh node |
